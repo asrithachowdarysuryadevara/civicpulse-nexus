@@ -1,0 +1,26 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: grievance-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/civic_grievance_db
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+civic:
+  citizen-service:
+    url: http://localhost:8081
+  escalation:
+    check-interval-ms: 60000
+    extension-hours: 24
+    max-level: 3
