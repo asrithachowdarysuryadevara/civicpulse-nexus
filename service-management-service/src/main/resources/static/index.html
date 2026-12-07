@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Service Management Portal</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            margin: 0;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b64;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 7px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #243b64;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4169a1;
+        }
+
+        .application {
+            border: 1px solid #ddd;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 7px;
+        }
+
+        #message {
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Service Management Portal</h1>
+    <p style="text-align:center">
+        Apply for certificates and track your applications
+    </p>
+
+    <div class="card">
+        <h2>Apply for a Service</h2>
+
+        <input type="number" id="citizenId"
+               placeholder="Enter Citizen ID">
+
+        <select id="serviceType">
+            <option value="BIRTH_CERTIFICATE">Birth Certificate</option>
+            <option value="DEATH_CERTIFICATE">Death Certificate</option>
+            <option value="INCOME_CERTIFICATE">Income Certificate</option>
+            <option value="RESIDENCE_CERTIFICATE">Residence Certificate</option>
+            <option value="TRADE_LICENSE">Trade License</option>
+        </select>
+
+        <input type="text" id="documentName"
+               placeholder="Enter Document Name">
+
+        <button onclick="createApplication()">
+            Submit Application
+        </button>
+
+        <p id="message"></p>
+    </div>
+
+    <div class="card">
+        <h2>All Applications</h2>
+
+        <button onclick="loadApplications()">
+            View Applications
+        </button>
+
+        <div id="applicationList"></div>
+    </div>
+
+    <div class="card">
+        <h2>Track Application</h2>
+
+        <input type="number" id="trackId"
+               placeholder="Enter Application ID">
+
+        <button onclick="checkSLA()">Check SLA</button>
+        <button onclick="verifyDocument()">Verify Document</button>
+
+        <p id="trackingResult"></p>
+    </div>
+
+</div>
+
+<script>
+
+const API = "/api/applications";
+
+async function createApplication() {
+
+    const application = {
+        citizenId: Number(document.getElementById("citizenId").value),
+        serviceType: document.getElementById("serviceType").value,
+        documentName: document.getElementById("documentName").value
+    };
+
+    if (!application.citizenId || !application.documentName) {
+        alert("Please enter Citizen ID and Document Name");
+        return;
+    }
+
+    const response = await fetch(API, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(application)
+    });
+
+    const data = await response.json();
+
+    document.getElementById("message").innerText =
+        "Application submitted! Your ID is: " + data.id;
+
+    loadApplications();
+}
+
+async function loadApplications() {
+
+    const response = await fetch(API);
+    const applications = await response.json();
+
+    const list = document.getElementById("applicationList");
+    list.innerHTML = "";
+
+    applications.forEach(app => {
+
+        const item = document.createElement("div");
+        item.className = "application";
+
+        item.innerHTML = `
+            <b>Application ID:</b> ${app.id}<br>
+            <b>Citizen ID:</b> ${app.citizenId}<br>
+            <b>Service:</b> ${app.serviceType}<br>
+            <b>Status:</b> ${app.status}<br>
+            <b>Document:</b> ${app.documentName || "Not provided"}<br>
+            <b>Document Status:</b> ${app.documentStatus}
+        `;
+
+        list.appendChild(item);
+    });
+}
+
+async function checkSLA() {
+
+    const id = document.getElementById("trackId").value;
+
+    const response = await fetch(API + "/" + id + "/sla");
+    const result = await response.text();
+
+    document.getElementById("trackingResult").innerText =
+        "SLA Status: " + result;
+}
+
+async function verifyDocument() {
+
+    const id = document.getElementById("trackId").value;
+
+    const response = await fetch(API + "/" + id + "/document", {
+        method: "PATCH",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({status: "VERIFIED"})
+    });
+
+    const result = await response.json();
+
+    document.getElementById("trackingResult").innerText =
+        response.ok ? "Document Status: " + result.documentStatus
+                    : "Error: " + JSON.stringify(result);
+
+    loadApplications();
+}
+
+</script>
+
+</body>
+</html>
