@@ -1,0 +1,1 @@
+package com.civicpulse.welfare.repository; import org.springframework.data.jpa.repository.JpaRepository; import com.civicpulse.welfare.domain.Beneficiary; public interface BeneficiaryRepository extends JpaRepository<Beneficiary,Long> { boolean existsBySchemeIdAndCitizenId(Long schemeId, Long citizenId); java.util.List<Beneficiary> findBySchemeId(Long schemeId); }

@@ -1,0 +1,1 @@
+package com.civicpulse.budget.repository; import com.civicpulse.budget.domain.Expense; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface ExpenseRepository extends JpaRepository<Expense,Long>{boolean existsBySourceRef(String ref); List<Expense> findByBudgetId(Long id);}
