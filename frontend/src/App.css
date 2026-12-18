@@ -7,8 +7,8 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #f4f6fb;
-  color: #202b3c;
+  background: #f1f5f9;
+  color: #1e293b;
 }
 
 .app {
@@ -16,110 +16,214 @@ body {
   min-height: 100vh;
 }
 
+/* Sidebar */
+
 .sidebar {
-  width: 240px;
+  width: 250px;
+  min-height: 100vh;
   background: #172554;
   color: white;
   padding: 30px 20px;
+  flex-shrink: 0;
 }
 
 .sidebar h2 {
-  font-size: 25px;
+  font-size: 23px;
+  margin-bottom: 8px;
 }
 
 .sidebar p {
   color: #93c5fd;
-  letter-spacing: 4px;
-  margin: 5px 0 45px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
 }
 
 .sidebar nav {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
-.sidebar a {
-  padding: 14px;
-  color: #dbeafe;
+.sidebar nav button {
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
   border-radius: 8px;
+  background: transparent;
+  color: #dbeafe;
+  text-align: left;
+  font-size: 15px;
   cursor: pointer;
+  transition: 0.2s;
 }
 
-.sidebar a.active,
-.sidebar a:hover {
+.sidebar nav button:hover,
+.sidebar nav button.active {
   background: #2563eb;
   color: white;
 }
 
-.main {
+/* Main content */
+
+.main-content {
   flex: 1;
+  min-width: 0;
   padding: 35px;
+  overflow-x: auto;
 }
 
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 35px;
+.main-content h1 {
+  font-size: 28px;
+  margin-bottom: 12px;
 }
 
-header h1 {
-  font-size: 30px;
-  margin-bottom: 8px;
-}
-
-header p {
+.main-content > div > p {
   color: #64748b;
+  margin-bottom: 22px;
 }
 
-header span {
-  background: white;
-  padding: 12px 22px;
-  border-radius: 8px;
-  font-weight: bold;
-}
+/* Cards and statistics */
 
-.cards {
+.stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin: 25px 0;
 }
 
 .card {
   background: white;
-  padding: 25px;
+  padding: 22px;
+  margin-bottom: 22px;
   border-radius: 12px;
   box-shadow: 0 2px 10px #0000000a;
+  overflow-x: auto;
 }
 
-.card p {
-  color: #64748b;
-  font-size: 14px;
+.card h3 {
+  font-size: 17px;
+  margin-bottom: 16px;
+  color: #334155;
 }
 
 .card h2 {
-  margin-top: 18px;
-  font-size: 30px;
+  margin-top: 12px;
+  font-size: 27px;
   color: #2563eb;
 }
 
-.content {
-  background: white;
-  padding: 25px;
-  margin-top: 30px;
-  border-radius: 12px;
-  min-height: 200px;
+.card p {
+  margin: 10px 0;
+  color: #64748b;
 }
 
-.content p {
-  color: #64748b;
-  margin-top: 25px;
+/* Tables */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  min-width: 600px;
 }
+
+th,
+td {
+  padding: 13px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+th {
+  background: #eff6ff;
+  color: #1e40af;
+  font-weight: bold;
+}
+
+tr:hover td {
+  background: #f8fafc;
+}
+
+/* Forms */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 550px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  color: #334155;
+  margin-top: 8px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #1e293b;
+  font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+button {
+  font-family: inherit;
+}
+
+form button,
+.main-content button {
+  cursor: pointer;
+}
+
+form button {
+  width: fit-content;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+}
+
+form button:hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Progress bars */
+
+progress {
+  accent-color: #2563eb;
+}
+
+/* Responsive layout */
 
 @media (max-width: 900px) {
-  .cards {
-    grid-template-columns: repeat(2, 1fr);
+  .sidebar {
+    width: 210px;
+  }
+
+  .main-content {
+    padding: 22px;
   }
 }
 
@@ -130,13 +234,19 @@ header span {
 
   .sidebar {
     width: 100%;
+    min-height: auto;
   }
 
-  .main {
-    padding: 20px;
+  .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .cards {
+  .main-content {
+    padding: 18px;
+  }
+
+  .stats {
     grid-template-columns: 1fr;
   }
 }

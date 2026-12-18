@@ -55,3 +55,22 @@ export const grievanceApi = {
 export const dashboardApi = {
   summary: () => request('/api/dashboard/summary'),
 }
+export const welfareApi = {
+  schemes: () => request('/api/welfare/schemes'),
+  eligibility: (id, data) =>
+    post(`/api/welfare/schemes/${id}/eligibility`, data),
+  beneficiaries: () => request('/api/welfare/beneficiaries'),
+  disbursements: (schemeId) =>
+    request(`/api/welfare/disbursements?schemeId=${schemeId}`),
+}
+
+export const budgetApi = {
+  list: (fiscalYear) =>
+    request(`/api/budgets?fiscalYear=${encodeURIComponent(fiscalYear)}`),
+
+  report: (fiscalYear) =>
+    request(`/api/budgets/report?fiscalYear=${encodeURIComponent(fiscalYear)}`),
+
+  expenses: (id) =>
+    request(`/api/budgets/${id}/expenses`),
+}
