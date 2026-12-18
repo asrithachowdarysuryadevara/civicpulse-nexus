@@ -1,12 +1,14 @@
 
 import './App.css'
 import { useState } from 'react'
+
 import Dashboard from './components/Dashboard.jsx'
 import Citizens from './components/Citizens.jsx'
 import Grievances from './components/Grievances.jsx'
 import GrievanceDetail from './components/GrievanceDetail.jsx'
 import Welfare from './components/Welfare.jsx'
 import Budget from './components/Budget.jsx'
+import Analytics from './components/Analytics.jsx'
 
 export default function App() {
   const [page, setPage] = useState('Dashboard')
@@ -28,6 +30,7 @@ export default function App() {
     'Grievances',
     'Welfare',
     'Budget',
+    'Analytics',
   ]
 
   return (
@@ -70,6 +73,8 @@ export default function App() {
         {page === 'Welfare' && <Welfare />}
 
         {page === 'Budget' && <Budget />}
+
+        {page === 'Analytics' && <Analytics />}
       </main>
     </div>
   )
